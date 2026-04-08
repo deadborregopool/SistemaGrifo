@@ -1,0 +1,51 @@
+{
+  "$schema": "https://www.schemastore.org/package.json",
+  "private": true,
+  "type": "module",
+  "name": "facturador-electron",
+  "productName": "Sistema Facturacion Fabri",
+  "version": "1.0.0",
+  "description": "Facturador Electron + Laravel + Greenter",
+  "main": "main.cjs",
+  "author": "Fabri",
+  "license": "ISC",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "axios": "^1.11.0",
+    "concurrently": "^9.0.1",
+    "electron": "^40.4.1",
+    "electron-builder": "^25.1.8",
+    "laravel-vite-plugin": "^2.0.0",
+    "tailwindcss": "^4.0.0",
+    "vite": "^7.0.7"
+  },
+  "build": {
+    "appId": "com.fabri.facturador",
+    "win": {
+      "target": "nsis"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!php/",
+      "!mis_binarios/",
+      "!node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "php/",
+        "to": "php/"
+      }
+    ],
+    "asar": false
+  }
+}
